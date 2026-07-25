@@ -16,7 +16,7 @@ gem "jwt", "~> 2.9"      # Token-based auth for the admin API
 
 # --- API layer ---
 gem "blueprinter", "~> 1.1" # Fast, simple JSON serializers
-gem "pagy", "~> 9.3"        # Pagination
+gem "pagy", "~> 43.6"       # Pagination
 gem "rack-cors", "~> 2.0"   # CORS (same-origin by default; configurable)
 
 # --- Background jobs ---

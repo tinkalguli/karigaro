@@ -1,6 +1,12 @@
 {
+  "name": "fixmate",
   "private": true,
   "type": "module",
+  "scripts": {
+    "dev": "bin/vite dev",
+    "build": "bin/vite build",
+    "typecheck": "tsc --noEmit"
+  },
   "devDependencies": {
     "@types/google.maps": "^3.65.3",
     "@types/node": "^20.19.43",

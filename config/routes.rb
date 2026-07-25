@@ -3,6 +3,7 @@
 Rails.application.routes.draw do
   # Health check for load balancers / uptime monitors.
   get "up" => "rails/health#show", as: :rails_health_check
+  get "sitemap.xml", to: "sitemaps#show", as: :sitemap
 
   # --- API (versioned) ---
   namespace :api do

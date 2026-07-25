@@ -43,6 +43,29 @@
     <%= vite_client_tag %>
     <%= vite_react_refresh_tag %>
     <%= vite_javascript_tag "application.tsx" %>
+
+    <%# Structured data — LocalBusiness for Guwahati SEO %>
+    <script type="application/ld+json">
+      <%= raw({
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "FixMate",
+        "description": "Reliable home services in Guwahati — electricians and WiFi technicians on demand.",
+        "url": request.base_url,
+        "areaServed": {
+          "@type": "City",
+          "name": "Guwahati",
+          "containedInPlace": { "@type": "State", "name": "Assam" }
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Guwahati",
+          "addressRegion": "Assam",
+          "addressCountry": "IN"
+        },
+        "priceRange": "₹₹"
+      }.to_json) %>
+    </script>
   </head>
 
   <body>

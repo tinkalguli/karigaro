@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title><%= content_for(:title) || "FixMate — Reliable Home Services in Guwahati" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= content_for(:description) || 'Book trusted electricians and WiFi technicians in minutes. Fast, reliable and professional home services across Guwahati.' %>">
+    <meta name="theme-color" content="#2563eb">
+
+    <%# Open Graph / social sharing %>
+    <meta property="og:site_name" content="FixMate">
+    <meta property="og:title" content="<%= content_for(:title) || 'FixMate — Reliable Home Services in Guwahati' %>">
+    <meta property="og:description" content="<%= content_for(:description) || 'Book trusted electricians and WiFi technicians in minutes across Guwahati.' %>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="<%= request.original_url %>">
+
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Inter font %>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <%# Prevent dark-mode flash before React mounts %>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("fixmate:theme");
+          if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <%= vite_client_tag %>
+    <%= vite_react_refresh_tag %>
+    <%= vite_javascript_tag "application.tsx" %>
+  </head>
+
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

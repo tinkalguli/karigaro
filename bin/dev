@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+# Runs Rails + Vite dev server together with hot module reload.
+# Falls back to plain `rails server` (Vite auto-builds on demand) if no
+# process manager is available.
+
+if command -v overmind >/dev/null 2>&1; then
+  exec overmind start -f Procfile.dev "$@"
+elif command -v foreman >/dev/null 2>&1; then
+  exec foreman start -f Procfile.dev "$@"
+else
+  echo "Tip: install foreman (gem install foreman) for HMR via Procfile.dev."
+  echo "Starting Rails only; Vite will auto-build assets on request."
+  exec bin/rails server -p 3000 "$@"
+fi

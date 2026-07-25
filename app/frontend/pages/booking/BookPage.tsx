@@ -16,6 +16,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { publicApi } from "@/services/publicApi";
 import { ApiError } from "@/lib/api";
+import { FALLBACK_SERVICES } from "@/lib/fallbackServices";
 import { formatCurrency, cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Input";
@@ -97,8 +98,16 @@ export default function BookPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const draft = useMemo(() => loadBookingDraft(), []);
-  const servicesQuery = useQuery({ queryKey: ["services"], queryFn: () => publicApi.services() });
-  const optionsQuery = useQuery({ queryKey: ["booking-options"], queryFn: () => publicApi.bookingOptions() });
+  const servicesQuery = useQuery({
+    queryKey: ["services"],
+    queryFn: () => publicApi.services(),
+    retry: 1,
+  });
+  const optionsQuery = useQuery({
+    queryKey: ["booking-options"],
+    queryFn: () => publicApi.bookingOptions(),
+    retry: 1,
+  });
 
   const form = useForm<BookingFormValues>({
     resolver: zodResolver(bookingSchema),
@@ -123,7 +132,10 @@ export default function BookPage() {
   useBookingDraft(watch);
 
   const values = watch();
-  const services = servicesQuery.data?.data ?? [];
+  const apiServices = servicesQuery.data?.data ?? [];
+  const servicesOffline =
+    servicesQuery.isError || (!servicesQuery.isLoading && apiServices.length === 0);
+  const services = servicesOffline ? FALLBACK_SERVICES : apiServices;
   const options = optionsQuery.data?.data;
   const selectedService = services.find((s) => s.slug === values.service_slug);
 
@@ -199,8 +211,43 @@ export default function BookPage() {
             className="mt-5"
             message="Hi Karigaro, I’d like to book a service in Guwahati."
           />
+          {servicesOffline && !servicesQuery.isLoading && (
+            <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+              <p className="font-semibold">Online booking is temporarily unavailable.</p>
+              <p className="mt-1">
+                Please call or WhatsApp us with the service you need — we’ll create the booking for you.
+              </p>
+            </div>
+          )}
         </div>
 
+        {servicesOffline && !servicesQuery.isLoading ? (
+          <Card>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Our services</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              Tell us which one you need when you call or message.
+            </p>
+            <ul className="mt-6 space-y-4">
+              {FALLBACK_SERVICES.map((service) => (
+                <li
+                  key={service.slug}
+                  className="rounded-2xl border border-slate-200 p-4 dark:border-slate-700"
+                >
+                  <p className="font-bold text-slate-900 dark:text-white">{service.name}</p>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{service.description}</p>
+                  <p className="mt-2 text-xs text-slate-500">{service.examples.slice(0, 5).join(" · ")}</p>
+                </li>
+              ))}
+            </ul>
+            <ContactLeadStrip
+              className="mt-6"
+              title="Book by phone or WhatsApp"
+              subtitle="We’ll take your details and assign a technician."
+              message="Hi Karigaro, online booking isn’t working — I need a technician in Guwahati."
+            />
+          </Card>
+        ) : (
+          <>
         <Card className="mb-6 !p-4 sm:!p-5">
           <Stepper step={step} />
         </Card>
@@ -321,6 +368,8 @@ export default function BookPage() {
             )}
           </div>
         </form>
+          </>
+        )}
       </Container>
     </div>
   );

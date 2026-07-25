@@ -12,7 +12,7 @@ gem "vite_rails", "~> 3.0" # Serves the React (Vite) app from within Rails
 
 # --- Authentication & authorization ---
 gem "bcrypt", "~> 3.1.7" # has_secure_password
-gem "jwt", "~> 2.9"      # Token-based auth for the admin API
+gem "jwt", "~> 3.2"      # Token-based auth for the admin API
 
 # --- API layer ---
 gem "blueprinter", "~> 1.1" # Fast, simple JSON serializers

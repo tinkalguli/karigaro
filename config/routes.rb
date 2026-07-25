@@ -1,9 +1,10 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
-  # Health check for load balancers / uptime monitors.
+  # Health check for load balancers / uptime monitors (UptimeRobot).
   get "up" => "rails/health#show", as: :rails_health_check
   get "sitemap.xml", to: "sitemaps#show", as: :sitemap
+  get "robots.txt", to: "robots#show", as: :robots
 
   # --- API (versioned) ---
   namespace :api do
@@ -43,6 +44,8 @@ Rails.application.routes.draw do
   # the React router on the client.
   root "spa#index"
   get "*path", to: "spa#index", constraints: lambda { |request|
-    !request.path.start_with?("/api", "/rails", "/vite", "/up") && request.format.html?
+    !request.path.start_with?("/api", "/rails", "/vite", "/up") &&
+      !request.path.in?(%w[/sitemap.xml /robots.txt]) &&
+      request.format.html?
   }
 end

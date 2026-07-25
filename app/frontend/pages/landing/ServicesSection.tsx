@@ -85,8 +85,8 @@ export function ServicesSection() {
     <Section
       id="services"
       eyebrow="Services"
-      title="What we fix today"
-      subtitle="Starting with Electrician and WiFi & Internet Repair across Guwahati. More services coming soon — without rewriting a line of code."
+      title="What we fix today in Guwahati"
+      subtitle="Electrician and WiFi & Internet Repair across Guwahati. Book online, or call / WhatsApp us anytime."
     >
       {offline && !isLoading && (
         <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200">

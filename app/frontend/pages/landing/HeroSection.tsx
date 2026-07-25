@@ -49,7 +49,7 @@ export function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08 }}
             >
-              Book Trusted Electricians &amp; WiFi Technicians in Minutes
+              Book Trusted Electricians &amp; WiFi Technicians in Guwahati
             </motion.h1>
 
             <motion.p

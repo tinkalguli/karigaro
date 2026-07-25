@@ -1,20 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8">
-    <title><%= content_for(:title) || "Karigaro — Reliable Home Services in Guwahati" %></title>
+    <title><%= content_for(:title) || Seo::DEFAULT_TITLE %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="description" content="<%= content_for(:description) || 'Book trusted electricians and WiFi technicians in minutes. Fast, reliable and professional home services across Guwahati.' %>">
+    <meta name="description" content="<%= content_for(:description) || Seo::DEFAULT_DESCRIPTION %>">
+    <meta name="keywords" content="<%= Seo::KEYWORDS %>">
+    <meta name="author" content="Karigaro">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#2563eb">
+    <meta name="geo.region" content="IN-AS">
+    <meta name="geo.placename" content="Guwahati">
+    <meta name="geo.position" content="26.1445;91.7362">
+    <meta name="ICBM" content="26.1445, 91.7362">
+    <meta name="format-detection" content="telephone=yes">
 
     <%# Open Graph / social sharing %>
-    <meta property="og:site_name" content="Karigaro">
-    <meta property="og:title" content="<%= content_for(:title) || 'Karigaro — Reliable Home Services in Guwahati' %>">
-    <meta property="og:description" content="<%= content_for(:description) || 'Book trusted electricians and WiFi technicians in minutes across Guwahati.' %>">
+    <meta property="og:site_name" content="<%= Seo::SITE_NAME %>">
+    <meta property="og:title" content="<%= content_for(:title) || Seo::DEFAULT_TITLE %>">
+    <meta property="og:description" content="<%= content_for(:description) || Seo::DEFAULT_DESCRIPTION %>">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_IN">
     <meta property="og:url" content="<%= request.original_url %>">
+    <meta property="og:image" content="<%= request.base_url %>/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Karigaro — Reliable Home Services in Guwahati">
+
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="canonical" href="<%= request.original_url %>">
+    <meta name="twitter:title" content="<%= content_for(:title) || Seo::DEFAULT_TITLE %>">
+    <meta name="twitter:description" content="<%= content_for(:description) || Seo::DEFAULT_DESCRIPTION %>">
+    <meta name="twitter:image" content="<%= request.base_url %>/og-image.jpg">
+
+    <link rel="canonical" href="<%= request.base_url %><%= request.path == '/' ? '/' : request.path %>">
+    <link rel="alternate" hreflang="en-IN" href="<%= request.base_url %>/">
+    <link rel="alternate" hreflang="x-default" href="<%= request.base_url %>/">
 
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -22,6 +43,7 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="manifest" href="/manifest.json">
 
     <%# Inter font %>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,28 +66,14 @@
     <%= vite_react_refresh_tag %>
     <%= vite_javascript_tag "application.tsx" %>
 
-    <%# Structured data — LocalBusiness for Guwahati SEO %>
     <script type="application/ld+json">
-      <%= raw({
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Karigaro",
-        "description": "Reliable home services in Guwahati — electricians and WiFi technicians on demand.",
-        "url": request.base_url,
-        "telephone": "+91-9395642144",
-        "areaServed": {
-          "@type": "City",
-          "name": "Guwahati",
-          "containedInPlace": { "@type": "State", "name": "Assam" }
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Guwahati",
-          "addressRegion": "Assam",
-          "addressCountry": "IN"
-        },
-        "priceRange": "₹₹"
-      }.to_json) %>
+      <%= raw Seo.local_business_json_ld(base_url: request.base_url).to_json %>
+    </script>
+    <script type="application/ld+json">
+      <%= raw Seo.website_json_ld(base_url: request.base_url).to_json %>
+    </script>
+    <script type="application/ld+json">
+      <%= raw Seo.faq_json_ld.to_json %>
     </script>
   </head>
 

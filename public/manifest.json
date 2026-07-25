@@ -1,0 +1,24 @@
+{
+  "name": "Karigaro",
+  "short_name": "Karigaro",
+  "description": "Reliable Home Services in Guwahati — book trusted electricians and WiFi technicians in minutes.",
+  "start_url": "/",
+  "display": "standalone",
+  "scope": "/",
+  "theme_color": "#2563eb",
+  "background_color": "#f8fafc",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    },
+    {
+      "src": "/icon.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}

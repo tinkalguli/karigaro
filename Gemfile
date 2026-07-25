@@ -20,7 +20,7 @@ gem "pagy", "~> 9.3"        # Pagination
 gem "rack-cors", "~> 2.0"   # CORS (same-origin by default; configurable)
 
 # --- Background jobs ---
-gem "sidekiq", "~> 7.3"          # Redis-backed job processing (Active Job adapter)
+gem "sidekiq", "~> 8.0"          # Redis-backed job processing (Active Job adapter)
 gem "connection_pool", "~> 2.4"  # Pinned: 3.x needs Ruby >= 3.3.1 (parser bug in 3.3.0)
 
 # --- File uploads ---

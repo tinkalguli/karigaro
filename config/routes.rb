@@ -7,7 +7,33 @@ Rails.application.routes.draw do
   # --- API (versioned) ---
   namespace :api do
     namespace :v1 do
-      # Populated in later phases: sessions, services, bookings, admin, etc.
+      # Auth (admin)
+      post "auth/login", to: "auth#login"
+      get  "auth/me",    to: "auth#me"
+
+      # Public
+      resources :cities, only: :index
+      resources :services, only: :index
+      resource :booking_options, only: :show
+      resources :bookings, only: :create
+      get "bookings/:number", to: "bookings#show", as: :booking_lookup
+
+      # Admin (JWT protected)
+      namespace :admin do
+        resource :dashboard, only: :show, controller: :dashboard
+        resource :reports, only: :show, controller: :reports
+        resources :bookings, only: %i[index show update] do
+          member do
+            patch :assign_technician
+            patch :update_status
+          end
+        end
+        resources :customers, only: %i[index show update]
+        resources :services, only: %i[index create update]
+        resources :technicians, only: %i[index show create update]
+        resources :cities, only: %i[index create update]
+        resources :settings, param: :key, only: %i[index update]
+      end
     end
   end
 

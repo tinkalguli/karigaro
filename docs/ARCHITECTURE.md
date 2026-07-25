@@ -1,4 +1,4 @@
-# FixMate architecture notes
+# Karigaro architecture notes
 
 ## Request flow
 

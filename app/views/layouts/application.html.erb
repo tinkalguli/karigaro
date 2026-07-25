@@ -2,14 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title><%= content_for(:title) || "FixMate — Reliable Home Services in Guwahati" %></title>
+    <title><%= content_for(:title) || "Karigaro — Reliable Home Services in Guwahati" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="<%= content_for(:description) || 'Book trusted electricians and WiFi technicians in minutes. Fast, reliable and professional home services across Guwahati.' %>">
     <meta name="theme-color" content="#2563eb">
 
     <%# Open Graph / social sharing %>
-    <meta property="og:site_name" content="FixMate">
-    <meta property="og:title" content="<%= content_for(:title) || 'FixMate — Reliable Home Services in Guwahati' %>">
+    <meta property="og:site_name" content="Karigaro">
+    <meta property="og:title" content="<%= content_for(:title) || 'Karigaro — Reliable Home Services in Guwahati' %>">
     <meta property="og:description" content="<%= content_for(:description) || 'Book trusted electricians and WiFi technicians in minutes across Guwahati.' %>">
     <meta property="og:type" content="website">
     <meta property="og:url" content="<%= request.original_url %>">
@@ -32,7 +32,7 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem("fixmate:theme");
+          var t = localStorage.getItem("karigaro:theme");
           if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
             document.documentElement.classList.add("dark");
           }
@@ -49,9 +49,10 @@
       <%= raw({
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
-        "name": "FixMate",
+        "name": "Karigaro",
         "description": "Reliable home services in Guwahati — electricians and WiFi technicians on demand.",
         "url": request.base_url,
+        "telephone": "+91-9395642144",
         "areaServed": {
           "@type": "City",
           "name": "Guwahati",

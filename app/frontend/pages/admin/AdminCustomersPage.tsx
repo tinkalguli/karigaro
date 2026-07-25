@@ -16,7 +16,7 @@ export default function AdminCustomersPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Customers</h1>
-        <p className="text-sm text-slate-500">Everyone who has booked through FixMate.</p>
+        <p className="text-sm text-slate-500">Everyone who has booked through Karigaro.</p>
       </div>
       <input
         value={search}

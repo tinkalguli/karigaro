@@ -13,7 +13,7 @@ FactoryBot.define do
   end
 
   factory :user do
-    sequence(:email) { |n| "admin#{n}@fixmate.in" }
+    sequence(:email) { |n| "admin#{n}@karigaro.com" }
     full_name { "Admin User" }
     password { "password123" }
     role { "admin" }

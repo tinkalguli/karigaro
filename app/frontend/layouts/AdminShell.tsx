@@ -45,7 +45,7 @@ function ShellInner() {
             F
           </span>
           <div>
-            <p className="text-sm font-bold text-slate-900 dark:text-white">FixMate</p>
+            <p className="text-sm font-bold text-slate-900 dark:text-white">Karigaro</p>
             <p className="text-[10px] uppercase tracking-wider text-slate-500">Admin</p>
           </div>
         </div>

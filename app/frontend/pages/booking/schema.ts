@@ -28,9 +28,10 @@ export const bookingSchema = z
     full_address: z.string().trim().min(8, "Please enter a complete address").max(500),
     landmark: z.string().trim().max(120).optional().or(z.literal("")),
     apartment_floor: z.string().trim().max(60).optional().or(z.literal("")),
+    // Reserved for Google Maps integration later — optional for now.
     formatted_address: z.string().optional().or(z.literal("")),
-    latitude: z.number({ required_error: "Please set your location on the map" }).nullable(),
-    longitude: z.number().nullable(),
+    latitude: z.number().nullable().optional(),
+    longitude: z.number().nullable().optional(),
     description: z
       .string()
       .trim()
@@ -52,15 +53,8 @@ export const bookingSchema = z
         });
       }
     }
-    if (data.latitude == null || data.longitude == null) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: "Please pin your location on the map",
-        path: ["latitude"],
-      });
-    }
   });
 
 export type BookingFormValues = z.infer<typeof bookingSchema>;
 
-export const DRAFT_STORAGE_KEY = "fixmate:booking_draft";
+export const DRAFT_STORAGE_KEY = "karigaro:booking_draft";

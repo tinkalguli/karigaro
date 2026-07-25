@@ -1,4 +1,4 @@
-# FixMate
+# Karigaro
 
 **Reliable Home Services in Guwahati**
 
@@ -24,10 +24,10 @@ A production-ready service booking platform (Urban Company–style) initially fo
 ### Setup
 
 ```bash
-git clone <repo-url> fixmate && cd fixmate
+git clone <repo-url> karigaro && cd karigaro
 bundle install
 npm install
-cp .env.example .env          # fill JWT_SECRET_KEY and VITE_GOOGLE_MAPS_API_KEY
+cp .env.example .env          # fill JWT_SECRET_KEY (Maps key optional for now)
 bin/rails db:setup            # create + migrate + seed
 bin/dev                       # Rails :3000 (+ Vite HMR if foreman/overmind installed)
 ```
@@ -38,7 +38,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Email | Password |
 |---|---|
-| `admin@fixmate.in` | `changeme123` (override with `ADMIN_EMAIL` / `ADMIN_PASSWORD`) |
+| `admin@karigaro.com` | `changeme123` (override with `ADMIN_EMAIL` / `ADMIN_PASSWORD`) |
 
 ### Useful commands
 
@@ -131,7 +131,7 @@ See `.env.example`.
 | Variable | Purpose |
 |---|---|
 | `JWT_SECRET_KEY` | Signs admin JWTs (falls back to `secret_key_base`) |
-| `VITE_GOOGLE_MAPS_API_KEY` | Maps JS API for the location picker |
+| `VITE_GOOGLE_MAPS_API_KEY` | Optional — for future map location picker |
 | `REDIS_URL` | Sidekiq / cache |
 | `ACTIVE_JOB_ADAPTER` | `sidekiq` to enable Sidekiq |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Seeded admin credentials |
@@ -141,7 +141,7 @@ See `.env.example`.
 
 ## Production deploy
 
-1. Set strong `RAILS_MASTER_KEY`, `JWT_SECRET_KEY`, `DATABASE_URL`, `REDIS_URL`, `VITE_GOOGLE_MAPS_API_KEY`.
+1. Set strong `RAILS_MASTER_KEY`, `JWT_SECRET_KEY`, `DATABASE_URL`, `REDIS_URL` (and `VITE_GOOGLE_MAPS_API_KEY` when map picking is enabled).
 2. `RAILS_ENV=production bundle exec rails assets:precompile` (runs Vite via vite_rails).
 3. `rails db:migrate db:seed`
 4. Run Puma + Sidekiq (`bundle exec sidekiq`).

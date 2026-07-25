@@ -13,7 +13,7 @@ const testimonials = [
     name: "Rahul Sharma",
     area: "Zoo Road",
     quote:
-      "Our office WiFi kept dropping. FixMate set up a mesh system in under two hours. Booking on the phone took less than five minutes.",
+      "Our office WiFi kept dropping. Karigaro set up a mesh system in under two hours. Booking on the phone took less than five minutes.",
   },
   {
     name: "Priya Kalita",

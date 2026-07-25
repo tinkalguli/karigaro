@@ -45,7 +45,7 @@ const reasons = [
 export function WhyChooseUsSection() {
   return (
     <Section
-      eyebrow="Why FixMate"
+      eyebrow="Why Karigaro"
       title="Premium service. Local roots."
       subtitle="Designed like a modern product company, delivered by people who know Guwahati."
     >

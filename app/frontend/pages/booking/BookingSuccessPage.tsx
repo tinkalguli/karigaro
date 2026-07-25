@@ -5,7 +5,9 @@ import { CheckCircleIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/soli
 import { publicApi } from "@/services/publicApi";
 import { Container, Card, Badge, Skeleton } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { ContactLeadStrip } from "@/components/contact/ContactActions";
 import { formatCurrency, humanize } from "@/lib/utils";
+import { SUPPORT_PHONE_DISPLAY } from "@/lib/contact";
 
 export default function BookingSuccessPage() {
   const { number = "" } = useParams();
@@ -112,8 +114,15 @@ export default function BookingSuccessPage() {
 
               <p className="mt-5 flex items-center justify-center gap-1.5 text-xs text-slate-500">
                 <PhoneIcon className="h-3.5 w-3.5" />
-                Save your booking ID — quote it if you call support.
+                Save your booking ID — quote it when you call {SUPPORT_PHONE_DISPLAY}.
               </p>
+
+              <ContactLeadStrip
+                className="mt-5 text-left"
+                title="Need anything else?"
+                subtitle="Call or WhatsApp us with your booking ID — we’re happy to help."
+                message={`Hi Karigaro, I just booked ${booking.number}. Need a quick update.`}
+              />
 
               <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-center">
                 <Link to="/">

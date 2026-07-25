@@ -29,6 +29,10 @@ const faqs = [
     q: "Do I need an account to book?",
     a: "No. Share your name, phone and address and you’re done. Customer accounts and OTP login are planned for a later release.",
   },
+  {
+    q: "Can I just call or WhatsApp instead of booking online?",
+    a: "Absolutely. Call or WhatsApp us on +91 93956 42144 anytime — with or without an online booking. We’ll take your details and arrange a technician.",
+  },
 ];
 
 function FaqItem({ q, a }: { q: string; a: string }) {

@@ -10,6 +10,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { Button } from "@/components/ui/Button";
 import { Container, Badge } from "@/components/ui/Card";
+import { ContactActions } from "@/components/contact/ContactActions";
 
 export function HeroSection() {
   return (
@@ -70,11 +71,10 @@ export function HeroSection() {
               <Link to="/book">
                 <Button size="lg">Book Now</Button>
               </Link>
-              <a href="#how-it-works">
-                <Button size="lg" variant="outline">
-                  How it works
-                </Button>
-              </a>
+              <ContactActions
+                size="lg"
+                message="Hi Karigaro, I’d like to book a home service in Guwahati."
+              />
             </motion.div>
 
             <motion.ul
@@ -132,7 +132,7 @@ export function HeroSection() {
 
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="rounded-3xl bg-white/95 px-8 py-6 text-center shadow-lifted dark:bg-slate-900/95">
-                    <p className="text-sm font-medium text-primary-600">FixMate Guwahati</p>
+                    <p className="text-sm font-medium text-primary-600">Karigaro Guwahati</p>
                     <p className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">
                       Home services,<br />done right.
                     </p>

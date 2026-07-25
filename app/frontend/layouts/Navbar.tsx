@@ -5,7 +5,9 @@ import { WrenchScrewdriverIcon } from "@heroicons/react/24/solid";
 import { useTheme } from "@/hooks/useTheme";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Card";
+import { ContactActions } from "@/components/contact/ContactActions";
 import { cn } from "@/lib/utils";
+import { SUPPORT_PHONE_DISPLAY, telHref } from "@/lib/contact";
 
 const links = [
   { to: "/#services", label: "Services" },
@@ -36,16 +38,16 @@ export function Navbar() {
       )}
     >
       <Container className="flex h-16 items-center justify-between sm:h-18">
-        <Link to="/" className="flex items-center gap-2.5" aria-label="FixMate home">
+        <Link to="/" className="flex items-center gap-2.5" aria-label="Karigaro home">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white shadow-soft">
             <WrenchScrewdriverIcon className="h-5 w-5" />
           </span>
           <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-            FixMate
+            Karigaro
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {links.map((link) => (
             <a
               key={link.to}
@@ -57,7 +59,10 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="hidden sm:block">
+            <ContactActions layout="icons" />
+          </div>
           <button
             type="button"
             onClick={toggleTheme}
@@ -66,7 +71,7 @@ export function Navbar() {
           >
             {theme === "dark" ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
           </button>
-          <Link to="/book" className="hidden sm:block">
+          <Link to="/book" className="hidden md:block">
             <Button size="sm">Book Now</Button>
           </Link>
           <button
@@ -94,9 +99,18 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
-            <NavLink to="/book" onClick={() => setOpen(false)} className="mt-2">
-              <Button className="w-full">Book Now</Button>
-            </NavLink>
+            <a
+              href={telHref()}
+              className="rounded-xl px-3 py-2.5 text-sm font-semibold text-primary-700 dark:text-primary-300"
+            >
+              Call {SUPPORT_PHONE_DISPLAY}
+            </a>
+            <div className="mt-2 space-y-2">
+              <ContactActions layout="stack" size="md" className="w-full [&>a]:w-full" />
+              <NavLink to="/book" onClick={() => setOpen(false)}>
+                <Button className="w-full">Book Now</Button>
+              </NavLink>
+            </div>
           </nav>
         </div>
       )}

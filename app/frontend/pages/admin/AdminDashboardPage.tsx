@@ -36,7 +36,7 @@ export default function AdminDashboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Dashboard</h1>
-        <p className="text-sm text-slate-500">Live snapshot of FixMate Guwahati operations.</p>
+        <p className="text-sm text-slate-500">Live snapshot of Karigaro Guwahati operations.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

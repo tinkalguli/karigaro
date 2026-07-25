@@ -6,6 +6,7 @@ import { Section, Card, Badge } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { formatCurrency } from "@/lib/utils";
+import { ContactActions } from "@/components/contact/ContactActions";
 
 export function PricingSection() {
   const { data } = useQuery({
@@ -78,14 +79,22 @@ export function PricingSection() {
                     {window}. Perfect for power outages, dead routers and urgent fixes.
                   </p>
                 </div>
-                <Link to="/book?type=tatkal">
-                  <Button
-                    size="lg"
-                    className="bg-white text-accent-700 hover:bg-white/90 focus-visible:outline-white"
-                  >
-                    Book Tatkal
-                  </Button>
-                </Link>
+                <div className="flex flex-col gap-2.5 sm:items-end">
+                  <Link to="/book?type=tatkal">
+                    <Button
+                      size="lg"
+                      className="w-full bg-white text-accent-700 hover:bg-white/90 focus-visible:outline-white sm:w-auto"
+                    >
+                      Book Tatkal
+                    </Button>
+                  </Link>
+                  <ContactActions
+                    size="md"
+                    className="w-full sm:w-auto [&>a]:flex-1 sm:[&>a]:flex-none"
+                    message="Hi Karigaro, I need urgent Tatkal help in Guwahati."
+                    callLabel="Call now"
+                  />
+                </div>
               </div>
               <div
                 aria-hidden

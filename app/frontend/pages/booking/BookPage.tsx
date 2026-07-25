@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
@@ -20,7 +20,7 @@ import { formatCurrency, cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Container, Card, Badge, Skeleton } from "@/components/ui/Card";
-import { LocationPicker, type LocationValue } from "@/components/booking/LocationPicker";
+import { ContactLeadStrip } from "@/components/contact/ContactActions";
 import { bookingSchema, type BookingFormValues } from "./schema";
 import { useBookingDraft, loadBookingDraft, clearBookingDraft } from "./useBookingDraft";
 import type { BookingType, Service } from "@/types";
@@ -112,9 +112,6 @@ export default function BookPage() {
       full_address: draft?.full_address || "",
       landmark: draft?.landmark || "",
       apartment_floor: draft?.apartment_floor || "",
-      formatted_address: draft?.formatted_address || "",
-      latitude: draft?.latitude ?? null,
-      longitude: draft?.longitude ?? null,
       description: draft?.description || "",
       preferred_date: draft?.preferred_date || "",
       preferred_time_slot: draft?.preferred_time_slot || "",
@@ -122,16 +119,13 @@ export default function BookPage() {
     mode: "onBlur",
   });
 
-  const { register, control, watch, setValue, trigger, handleSubmit, formState } = form;
+  const { register, watch, setValue, trigger, handleSubmit, formState } = form;
   useBookingDraft(watch);
 
   const values = watch();
   const services = servicesQuery.data?.data ?? [];
   const options = optionsQuery.data?.data;
   const selectedService = services.find((s) => s.slug === values.service_slug);
-  const cityCenter = servicesQuery.data?.meta?.city as
-    | { center?: { latitude: number; longitude: number } }
-    | undefined;
 
   const mutation = useMutation({
     mutationFn: async (data: BookingFormValues) => {
@@ -154,9 +148,6 @@ export default function BookPage() {
           full_address: data.full_address,
           landmark: data.landmark || undefined,
           apartment_floor: data.apartment_floor || undefined,
-          formatted_address: data.formatted_address || undefined,
-          latitude: data.latitude,
-          longitude: data.longitude,
         },
       };
       return publicApi.createBooking(payload);
@@ -183,8 +174,6 @@ export default function BookPage() {
         "full_address",
         "landmark",
         "apartment_floor",
-        "latitude",
-        "longitude",
         "description",
       ],
       [],
@@ -195,15 +184,6 @@ export default function BookPage() {
 
   const back = () => setStep((s) => Math.max(s - 1, 0));
 
-  const locationValue: LocationValue | null =
-    values.latitude != null && values.longitude != null
-      ? {
-          latitude: values.latitude,
-          longitude: values.longitude,
-          formatted_address: values.formatted_address || "",
-        }
-      : null;
-
   return (
     <div className="bg-surface pb-20 pt-24 dark:bg-slate-950">
       <Container className="max-w-3xl">
@@ -213,8 +193,12 @@ export default function BookPage() {
             Book a service
           </h1>
           <p className="mt-2 text-slate-600 dark:text-slate-400">
-            Takes about 2 minutes. Your draft is saved automatically.
+            Takes about 2 minutes — or just call / WhatsApp us and we’ll take it from there.
           </p>
+          <ContactLeadStrip
+            className="mt-5"
+            message="Hi Karigaro, I’d like to book a service in Guwahati."
+          />
         </div>
 
         <Card className="mb-6 !p-4 sm:!p-5">
@@ -276,38 +260,16 @@ export default function BookPage() {
                       <Input label="Email" type="email" hint="Optional" error={formState.errors.email?.message} {...register("email")} />
                     </div>
 
-                    <div>
-                      <p className="mb-2 text-sm font-medium text-slate-700 dark:text-slate-300">
-                        Location <span className="text-accent-500">*</span>
-                      </p>
-                      <Controller
-                        control={control}
-                        name="latitude"
-                        render={() => (
-                          <LocationPicker
-                            value={locationValue}
-                            defaultCenter={{
-                              lat: cityCenter?.center?.latitude || 26.1445,
-                              lng: cityCenter?.center?.longitude || 91.7362,
-                            }}
-                            error={formState.errors.latitude?.message}
-                            onChange={(loc) => {
-                              setValue("latitude", loc.latitude, { shouldValidate: true });
-                              setValue("longitude", loc.longitude, { shouldValidate: true });
-                              setValue("formatted_address", loc.formatted_address);
-                              if (loc.full_address && !watch("full_address")) {
-                                setValue("full_address", loc.full_address, { shouldValidate: true });
-                              }
-                            }}
-                          />
-                        )}
-                      />
-                    </div>
-
-                    <Input label="Complete address" required error={formState.errors.full_address?.message} {...register("full_address")} />
+                    <Textarea
+                      label="Complete address"
+                      required
+                      hint="House/flat no., street, area, locality — so the technician can find you."
+                      error={formState.errors.full_address?.message}
+                      {...register("full_address")}
+                    />
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <Input label="Nearby landmark" {...register("landmark")} />
-                      <Input label="Apartment / Floor" {...register("apartment_floor")} />
+                      <Input label="Nearby landmark" hint="Optional" {...register("landmark")} />
+                      <Input label="Apartment / Floor" hint="Optional" {...register("apartment_floor")} />
                     </div>
                     <Textarea
                       label="Describe the issue"
@@ -491,8 +453,8 @@ function TypeStep({
                   className={cn(
                     "rounded-full px-4 py-2 text-sm font-semibold transition",
                     preferredDate === d.date
-                      ? "bg-primary-600 text-white"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200",
+                      ? "bg-primary-600 text-white shadow-sm"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200/80 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 dark:hover:text-white",
                   )}
                 >
                   {d.label}
@@ -515,8 +477,8 @@ function TypeStep({
                     className={cn(
                       "rounded-xl border px-3 py-2.5 text-sm font-medium transition",
                       preferredSlot === slot
-                        ? "border-primary-500 bg-primary-50 text-primary-800 dark:bg-primary-950"
-                        : "border-slate-200 dark:border-slate-700",
+                        ? "border-primary-500 bg-primary-50 text-primary-800 dark:border-primary-500 dark:bg-primary-950 dark:text-primary-200"
+                        : "border-slate-200 text-slate-700 hover:border-primary-300 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-800",
                     )}
                   >
                     {slot}
@@ -561,7 +523,8 @@ function ConfirmStep({
     ["Name", values.full_name],
     ["Phone", values.phone],
     ["Address", values.full_address],
-    values.formatted_address && ["Map", values.formatted_address],
+    values.landmark && ["Landmark", values.landmark],
+    values.apartment_floor && ["Apartment / Floor", values.apartment_floor],
     ["Issue", values.description],
   ].filter(Boolean) as [string, string][];
 

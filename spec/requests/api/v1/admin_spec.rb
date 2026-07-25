@@ -3,18 +3,18 @@
 require "rails_helper"
 
 RSpec.describe "Api::V1::Auth & Admin", type: :request do
-  let!(:admin) { create(:user, email: "admin@fixmate.in", password: "password123") }
+  let!(:admin) { create(:user, email: "admin@karigaro.com", password: "password123") }
 
   describe "POST /api/v1/auth/login" do
     it "returns a JWT for valid credentials" do
-      post "/api/v1/auth/login", params: { email: "admin@fixmate.in", password: "password123" }, as: :json
+      post "/api/v1/auth/login", params: { email: "admin@karigaro.com", password: "password123" }, as: :json
       expect(response).to have_http_status(:ok)
       expect(json["data"]["token"]).to be_present
-      expect(json["data"]["user"]["email"]).to eq("admin@fixmate.in")
+      expect(json["data"]["user"]["email"]).to eq("admin@karigaro.com")
     end
 
     it "rejects bad passwords" do
-      post "/api/v1/auth/login", params: { email: "admin@fixmate.in", password: "wrong" }, as: :json
+      post "/api/v1/auth/login", params: { email: "admin@karigaro.com", password: "wrong" }, as: :json
       expect(response).to have_http_status(:unauthorized)
     end
   end

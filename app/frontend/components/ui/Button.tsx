@@ -20,7 +20,7 @@ const variants: Record<Variant, string> = {
   ghost:
     "bg-transparent text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800",
   outline:
-    "border border-slate-200 bg-white text-slate-800 hover:border-primary-300 hover:bg-primary-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-primary-500",
+    "border border-slate-200 bg-white text-slate-800 hover:border-primary-300 hover:bg-primary-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-primary-500 dark:hover:bg-slate-800",
   danger: "bg-red-600 text-white hover:bg-red-700 shadow-soft",
 };
 
@@ -54,7 +54,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
         </span>
       )}
-      <span className={cn(loading && "opacity-0")}>{children}</span>
+      <span className={cn("inline-flex items-center gap-2", loading && "opacity-0")}>{children}</span>
     </button>
   ),
 );

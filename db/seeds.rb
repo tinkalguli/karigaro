@@ -5,6 +5,8 @@
 
 puts "Seeding settings..."
 Setting.seed_defaults!
+# Keep public lead number in sync (seed_defaults! does not overwrite existing rows).
+Setting.find_by(key: "support_phone")&.update!(value: "9395642144")
 
 puts "Seeding city: Guwahati..."
 guwahati = City.find_or_create_by!(slug: "guwahati") do |city|
@@ -45,12 +47,12 @@ end
 end
 
 puts "Seeding admin user..."
-admin_email = ENV.fetch("ADMIN_EMAIL", "admin@fixmate.in")
+admin_email = ENV.fetch("ADMIN_EMAIL", "admin@karigaro.com")
 admin_password = ENV["ADMIN_PASSWORD"].presence || (Rails.env.production? ? nil : "changeme123")
 
 if admin_password
   User.find_or_create_by!(email: admin_email) do |user|
-    user.full_name = "FixMate Admin"
+    user.full_name = "Karigaro Admin"
     user.role = "super_admin"
     user.password = admin_password
   end

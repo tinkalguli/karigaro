@@ -5,4 +5,4 @@ Disallow: /admin
 Disallow: /api/
 Disallow: /rails/
 
-Sitemap: https://fixmate.in/sitemap.xml
+Sitemap: https://karigaro.com/sitemap.xml

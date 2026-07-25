@@ -15,5 +15,5 @@
 # end
 
 Rails.application.config.after_initialize do
-  Rails.logger.info("[fixmate] boot env=#{Rails.env} job_adapter=#{ActiveJob::Base.queue_adapter_name}")
+  Rails.logger.info("[karigaro] boot env=#{Rails.env} job_adapter=#{ActiveJob::Base.queue_adapter_name}")
 end

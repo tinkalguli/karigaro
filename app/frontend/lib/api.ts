@@ -1,7 +1,7 @@
 import axios, { AxiosError, type AxiosInstance } from "axios";
 import type { ApiErrorBody, ApiSuccess } from "@/types";
 
-const AUTH_TOKEN_KEY = "fixmate:admin_token";
+const AUTH_TOKEN_KEY = "karigaro:admin_token";
 
 export function getAuthToken(): string | null {
   return localStorage.getItem(AUTH_TOKEN_KEY);

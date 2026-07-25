@@ -15,7 +15,7 @@ interface ThemeContextValue {
   toggleTheme: () => void;
 }
 
-const STORAGE_KEY = "fixmate:theme";
+const STORAGE_KEY = "karigaro:theme";
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 

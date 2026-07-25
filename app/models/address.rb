@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# A geocoded address captured by the map location picker.
-# Polymorphic: attached to bookings today, saved customer addresses later.
+# Service address for a booking (or future saved customer address).
+# Coordinates are optional until Google Maps location picking is enabled.
 class Address < ApplicationRecord
   belongs_to :addressable, polymorphic: true
   belongs_to :city

@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { WrenchScrewdriverIcon } from "@heroicons/react/24/solid";
 import { Container } from "@/components/ui/Card";
+import { ContactActions } from "@/components/contact/ContactActions";
+import { SUPPORT_PHONE_DISPLAY, telHref, whatsappHref } from "@/lib/contact";
 
 const columns = [
   {
@@ -20,13 +22,6 @@ const columns = [
       { label: "Admin", to: "/admin" },
     ],
   },
-  {
-    title: "Service area",
-    links: [
-      { label: "Guwahati, Assam", to: "/" },
-      { label: "More cities soon", to: "/#services" },
-    ],
-  },
 ];
 
 export function Footer() {
@@ -39,12 +34,13 @@ export function Footer() {
               <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white">
                 <WrenchScrewdriverIcon className="h-5 w-5" />
               </span>
-              <span className="text-lg font-bold text-slate-900 dark:text-white">FixMate</span>
+              <span className="text-lg font-bold text-slate-900 dark:text-white">Karigaro</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               Reliable Home Services in Guwahati. Book trusted electricians and WiFi technicians in
-              minutes — fair inspection-based pricing, transparent booking.
+              minutes — or call / WhatsApp us anytime.
             </p>
+            <ContactActions className="mt-5" size="sm" />
           </div>
 
           {columns.map((col) => (
@@ -64,10 +60,32 @@ export function Footer() {
               </ul>
             </div>
           ))}
+
+          <div>
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Contact</h3>
+            <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
+              <li>
+                <a href={telHref()} className="font-semibold text-primary-700 hover:underline dark:text-primary-300">
+                  {SUPPORT_PHONE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={whatsappHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary-600 dark:hover:text-primary-400"
+                >
+                  WhatsApp us
+                </a>
+              </li>
+              <li>Guwahati, Assam, India</li>
+            </ul>
+          </div>
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800">
-          <p>© {new Date().getFullYear()} FixMate. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Karigaro. All rights reserved.</p>
           <p>Currently serving Guwahati, Assam, India</p>
         </div>
       </Container>

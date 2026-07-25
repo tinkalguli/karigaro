@@ -19,9 +19,9 @@ class Setting < ApplicationRecord
                                       "14:00 - 16:00", "16:00 - 18:00", "18:00 - 20:00"],
                               value_type: "json",
                               description: "Selectable time slots for normal bookings." },
-    "support_phone" => { value: "9100000000", value_type: "string",
+    "support_phone" => { value: "9395642144", value_type: "string",
                          description: "Customer support phone number shown on the website." },
-    "support_email" => { value: "support@fixmate.in", value_type: "string",
+    "support_email" => { value: "support@karigaro.com", value_type: "string",
                          description: "Customer support email shown on the website." }
   }.freeze
 

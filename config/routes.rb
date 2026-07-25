@@ -5,7 +5,7 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   get "sitemap.xml", to: "sitemaps#show", as: :sitemap
   get "robots.txt", to: "robots#show", as: :robots
-  get "googled29a106a7470c6c0.html", to: "seo_verifications#google"
+  get "/googled29a106a7470c6c0.html", to: "seo_verifications#google", format: false
 
   # --- API (versioned) ---
   namespace :api do

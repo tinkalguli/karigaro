@@ -2,7 +2,7 @@
 
 # Dynamic robots.txt so the Sitemap URL always matches the current host
 # (Render free subdomain today, karigaro.com later).
-class RobotsController < ApplicationController
+class RobotsController < ActionController::Base
   def show
     body = <<~ROBOTS
       User-agent: *
@@ -16,6 +16,9 @@ class RobotsController < ApplicationController
       Sitemap: #{request.base_url}/sitemap.xml
     ROBOTS
 
-    render plain: body, content_type: "text/plain"
+    response.set_header("Content-Type", "text/plain; charset=utf-8")
+    response.set_header("Cache-Control", "public, max-age=3600")
+    response.set_header("Content-Length", body.bytesize.to_s)
+    self.response_body = body
   end
 end

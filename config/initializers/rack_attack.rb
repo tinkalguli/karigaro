@@ -5,8 +5,13 @@
 class Rack::Attack
   Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
 
-  # Always allow health checks.
+  # Always allow health checks and SEO crawler endpoints.
   safelist("healthcheck") { |req| req.path == "/up" }
+  safelist("seo") do |req|
+    req.path == "/sitemap.xml" ||
+      req.path == "/robots.txt" ||
+      req.path.match?(/\A\/google[a-f0-9]+\.html\z/)
+  end
 
   throttle("req/ip", limit: 300, period: 1.minute) do |req|
     req.ip unless req.path.start_with?("/assets", "/vite")

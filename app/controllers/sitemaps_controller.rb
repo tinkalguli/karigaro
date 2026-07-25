@@ -1,18 +1,32 @@
 # frozen_string_literal: true
 
-# Serves a sitemap for public marketing + booking routes.
-# Expand with city/service landing pages as SEO pages are added.
-class SitemapsController < ApplicationController
+# Public sitemap for Google Search Console / crawlers.
+# Inherits from ActionController::Base (not ApplicationController) so
+# allow_browser / CSRF never interfere with bots.
+class SitemapsController < ActionController::Base
   def show
+    xml = build_xml
+
+    response.set_header("Content-Type", "application/xml; charset=utf-8")
+    response.set_header("Cache-Control", "public, max-age=3600")
+    response.set_header("Content-Length", xml.bytesize.to_s)
+
+    # Explicit body so HEAD requests also advertise the correct Content-Length
+    # (Google sometimes probes with HEAD before GET).
+    self.response_body = xml
+  end
+
+  private
+
+  def build_xml
     base = request.base_url
     today = Time.zone.today.iso8601
+
+    # Keep only clean URLs — query-string booking deep links are fine on the
+    # site, but Google prefers stable paths in the sitemap.
     urls = [
-      { loc: "#{base}/", changefreq: "weekly", priority: "1.0", lastmod: today },
-      { loc: "#{base}/book", changefreq: "weekly", priority: "0.9", lastmod: today },
-      { loc: "#{base}/book?service=electrician", changefreq: "monthly", priority: "0.8", lastmod: today },
-      { loc: "#{base}/book?service=wifi-internet-repair", changefreq: "monthly", priority: "0.8", lastmod: today },
-      { loc: "#{base}/book?type=tatkal", changefreq: "monthly", priority: "0.7", lastmod: today },
-      { loc: "#{base}/book?type=contract", changefreq: "monthly", priority: "0.6", lastmod: today }
+      { loc: "#{base}/", changefreq: "weekly", priority: "1.0" },
+      { loc: "#{base}/book", changefreq: "weekly", priority: "0.9" }
     ]
 
     xml = +%Q(<?xml version="1.0" encoding="UTF-8"?>\n)
@@ -20,14 +34,12 @@ class SitemapsController < ApplicationController
     urls.each do |u|
       xml << "  <url>\n"
       xml << "    <loc>#{ERB::Util.html_escape(u[:loc])}</loc>\n"
-      xml << "    <lastmod>#{u[:lastmod]}</lastmod>\n"
+      xml << "    <lastmod>#{today}</lastmod>\n"
       xml << "    <changefreq>#{u[:changefreq]}</changefreq>\n"
       xml << "    <priority>#{u[:priority]}</priority>\n"
       xml << "  </url>\n"
     end
     xml << "</urlset>\n"
-
-    expires_in 1.day, public: true
-    render xml: xml, content_type: "application/xml"
+    xml
   end
 end

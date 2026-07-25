@@ -1,0 +1,13 @@
+# frozen_string_literal: true
+
+# Mount Sidekiq Web UI at /sidekiq for authenticated admins in non-production,
+# or behind Basic Auth in production. Uncomment when Redis is available.
+#
+# require "sidekiq/web"
+# if Rails.env.production?
+#   Sidekiq::Web.use Rack::Auth::Basic do |user, password|
+#     ActiveSupport::SecurityUtils.secure_compare(user, ENV.fetch("SIDEKIQ_USER")) &
+#       ActiveSupport::SecurityUtils.secure_compare(password, ENV.fetch("SIDEKIQ_PASSWORD"))
+#   end
+# end
+# mount Sidekiq::Web => "/sidekiq"

@@ -25,9 +25,19 @@ module Api
       end
 
       rescue_from ActiveRecord::RecordInvalid do |exception|
-        render_error(exception.record.errors.full_messages.to_sentence, status: :unprocessable_entity,
-                     details: exception.record.errors.to_hash)
+        render_error(
+          exception.record.errors.full_messages.to_sentence,
+          status: :unprocessable_entity,
+          details: exception.record.errors.to_hash
+        )
       end
+
+      SERVICE_ERROR_STATUSES = {
+        unauthorized: :unauthorized,
+        forbidden: :forbidden,
+        not_found: :not_found,
+        unprocessable: :unprocessable_entity
+      }.freeze
 
       private
 
@@ -46,13 +56,6 @@ module Api
         payload[:error][:details] = details if details.present?
         render json: payload, status: status
       end
-
-      SERVICE_ERROR_STATUSES = {
-        unauthorized: :unauthorized,
-        forbidden: :forbidden,
-        not_found: :not_found,
-        unprocessable: :unprocessable_entity
-      }.freeze
 
       def render_service_failure(result)
         render_error(result.error, status: SERVICE_ERROR_STATUSES.fetch(result.code, :unprocessable_entity))

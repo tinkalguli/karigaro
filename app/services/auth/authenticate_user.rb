@@ -12,9 +12,7 @@ module Auth
     def call
       user = User.active.find_by(email: @email)
 
-      unless user&.authenticate(@password)
-        return failure("Invalid email or password", code: :unauthorized)
-      end
+      return failure("Invalid email or password", code: :unauthorized) unless user&.authenticate(@password)
       return failure("This account does not have admin access", code: :forbidden) unless user.admin?
 
       user.track_login!

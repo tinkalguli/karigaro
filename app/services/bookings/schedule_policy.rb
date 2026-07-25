@@ -55,11 +55,12 @@ module Bookings
       return nil unless booking_type == "normal"
 
       unless preferred_date && available_dates.include?(preferred_date)
-        allowed = available_dates.map(&:to_s).join(" or ")
+        allowed = available_dates.join(" or ")
         return "Preferred date must be #{allowed.presence || 'an available date'}"
       end
-      return "Selected time slot is not available for #{preferred_date}" unless valid_slot?(preferred_date,
-                                                                                            preferred_time_slot)
+      unless valid_slot?(preferred_date, preferred_time_slot)
+        return "Selected time slot is not available for #{preferred_date}"
+      end
 
       nil
     end

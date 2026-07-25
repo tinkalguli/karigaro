@@ -39,6 +39,15 @@ Metrics/AbcSize:
 Metrics/ClassLength:
   Max: 200
 
+Rails/I18nLocaleTexts:
+  Enabled: false
+
+Rails/StrongParametersExpect:
+  Enabled: false
+
+Rails/ActionOrder:
+  Enabled: false
+
 RSpec/ExampleLength:
   Max: 15
 

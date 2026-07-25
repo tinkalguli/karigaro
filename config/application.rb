@@ -32,6 +32,9 @@ module Fixmate
     # Timestamps are still stored in UTC at the database level.
     config.time_zone = "Kolkata"
 
+    # Middleware
+    config.middleware.use Rack::Attack
+
     # Generators: RSpec + FactoryBot, skip files we do not use.
     config.generators do |g|
       g.test_framework :rspec,

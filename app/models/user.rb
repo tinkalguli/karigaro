@@ -30,6 +30,6 @@ class User < ApplicationRecord
   end
 
   def track_login!
-    update_column(:last_login_at, Time.current)
+    update!(last_login_at: Time.current)
   end
 end

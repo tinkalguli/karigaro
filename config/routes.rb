@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   get "sitemap.xml", to: "sitemaps#show", as: :sitemap
   get "robots.txt", to: "robots#show", as: :robots
+  get "googled29a106a7470c6c0.html", to: "seo_verifications#google"
 
   # --- API (versioned) ---
   namespace :api do
@@ -46,6 +47,7 @@ Rails.application.routes.draw do
   get "*path", to: "spa#index", constraints: lambda { |request|
     !request.path.start_with?("/api", "/rails", "/vite", "/up") &&
       !request.path.in?(%w[/sitemap.xml /robots.txt]) &&
+      !request.path.match?(/\A\/google[a-f0-9]+\.html\z/) &&
       request.format.html?
   }
 end

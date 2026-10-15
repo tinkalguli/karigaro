@@ -24,7 +24,7 @@ gem "sidekiq", "~> 7.3"          # Redis-backed job processing (Active Job adapt
 gem "connection_pool", "~> 2.4"  # Pinned: 3.x needs Ruby >= 3.3.1 (parser bug in 3.3.0)
 
 # --- File uploads ---
-gem "image_processing", "~> 1.2" # Active Storage variants (booking photos)
+gem "image_processing", "~> 2.0" # Active Storage variants (booking photos)
 
 # --- Security ---
 gem "rack-attack", "~> 6.7" # Throttling & rate limiting

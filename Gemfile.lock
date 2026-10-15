@@ -310,8 +310,8 @@ GEM
       ffi (~> 1.12)
       logger
     securerandom (0.4.1)
-    shoulda-matchers (6.5.0)
-      activesupport (>= 5.2.0)
+    shoulda-matchers (8.0.1)
+      activesupport (>= 7.2)
     sidekiq (7.3.9)
       base64
       connection_pool (>= 2.3.0)
@@ -384,7 +384,7 @@ DEPENDENCIES
   rubocop-factory_bot
   rubocop-rails
   rubocop-rspec
-  shoulda-matchers (~> 6.4)
+  shoulda-matchers (~> 8.0)
   sidekiq (~> 7.3)
   simplecov
   tzinfo-data

@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # --- Core framework ---
-gem "rails", "~> 8.0.5"
+gem "rails", "~> 8.1.3"
 gem "propshaft"          # Modern asset pipeline (static assets only; JS/CSS handled by Vite)
 gem "pg", "~> 1.1"       # PostgreSQL
 gem "puma", ">= 5.0"     # App server
